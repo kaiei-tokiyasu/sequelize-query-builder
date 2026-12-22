@@ -1,0 +1,36 @@
+{
+  "name": "@kaiei-tokiyasu/sequelize-query-builder",
+  "version": "1.0.0",
+  "description": "handles request query and convert it into ORM query ",
+  "keywords": [
+    "sequelize",
+    "query",
+    "orm"
+  ],
+  "homepage": "https://github.com/kaiei-tokiyasu/sequelize-query-builder#readme",
+  "bugs": {
+    "url": "https://github.com/kaiei-tokiyasu/sequelize-query-builder/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaiei-tokiyasu/sequelize-query-builder.git"
+  },
+  "license": "GPL-2.0",
+  "author": "Adriel Chandra <74240610+kaita2725@users.noreply.github.com>",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "typescript": "^7.1.2"
+  }
+}
