@@ -18,7 +18,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "license": "GPL-2.0",
+  "license": "Apache-2.0",
   "author": "Adriel Chandra <74240610+kaita2725@users.noreply.github.com>",
   "type": "module",
   "files": [
