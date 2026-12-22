@@ -129,7 +129,7 @@ export class SequelizeQueryBuilder {
     modelAttributes: Record<string, any>,
     matchTypeEnum?: any,
   ) {
-    if (keyword == null) return {};
+    if (keyword == null || keyword == undefined) return {};
     const conditions: Record<string, any> = {};
     for (const col of cols) {
       let column = col;
