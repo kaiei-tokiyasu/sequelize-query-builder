@@ -15,13 +15,23 @@
     "type": "git",
     "url": "git+https://github.com/kaiei-tokiyasu/sequelize-query-builder.git"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "GPL-2.0",
   "author": "Adriel Chandra <74240610+kaita2725@users.noreply.github.com>",
   "type": "module",
   "files": [
     "dist"
   ],
-  "main": "index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "scripts": {
     "build": "tsc"
   },
