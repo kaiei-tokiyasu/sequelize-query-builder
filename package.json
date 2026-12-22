@@ -1,6 +1,6 @@
 {
   "name": "@kaiei-tokiyasu/sequelize-query-builder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "handles request query and convert it into ORM query ",
   "keywords": [
     "sequelize",
