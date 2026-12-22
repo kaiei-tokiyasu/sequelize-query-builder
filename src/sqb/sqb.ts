@@ -1,4 +1,10 @@
-import { FindAndCountOptions, Op, Order } from "sequelize";
+import {
+  Attributes,
+  FindAndCountOptions,
+  FindAttributeOptions,
+  Op,
+  Order,
+} from "sequelize";
 import { DateMatchType, NumberMatchType, TextMatchType } from "./sqb.type.js";
 
 const mapMatchTypeToEnum = (
@@ -251,13 +257,13 @@ export class SequelizeQueryBuilder {
   }
   public static async handleQueries(
     queries: {
-      keyword: string;
+      keyword: string | number | undefined | null;
       page: number;
       limit: number;
-      order: Order;
+      order: Order | undefined;
       paranoid: boolean;
       searchColumn: string[] | undefined;
-      attributes: [string, string][];
+      attributes: FindAttributeOptions;
     },
     modelAttributes: object,
     filterQueries?:
