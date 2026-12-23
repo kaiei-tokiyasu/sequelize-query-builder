@@ -185,6 +185,7 @@ export class SequelizeQueryBuilder {
     await Promise.all(
       includeList.map(async (key: string) => {
         const include = includeMap[key];
+        if (include === undefined) return;
         const modelAttributes = include.model.getAttributes();
         const columns = this.setModelAttributes(modelAttributes);
         const tbl = { ...include };
@@ -209,7 +210,10 @@ export class SequelizeQueryBuilder {
             columns,
             modelAttributes,
           );
-          if (includeSearchCondition && includeSearchCondition.length > 0)
+          if (
+            includeSearchCondition &&
+            Object.keys(includeSearchCondition).length > 0
+          )
             list.push(includeSearchCondition);
         }
       }),
@@ -243,8 +247,9 @@ export class SequelizeQueryBuilder {
       }
       if (column.includes(".") && model) {
         const include = includeMap[model];
+        if (include === undefined) return;
         const modelAttributes = include.model.getAttributes();
-        // const columns = this.setModelAttributes(modelAttributes);
+        if (modelAttributes[col] === undefined) continue;
         dataType = modelAttributes[col].type.constructor.name;
       }
       const matchCondition = this.setMatchCondition(
