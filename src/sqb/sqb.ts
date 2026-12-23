@@ -144,12 +144,12 @@ export class SequelizeQueryBuilder {
       let column = col;
       if (column.includes("."))
         column = col.split(".").pop()?.replace("$", "") || col;
-
-      const dataType = modelAttributes[col].type.constructor.name;
-      if (dataType === undefined) {
+      if (modelAttributes[col] === undefined) {
         throw new Error(`there is no ${col} in ${modelAttributes}`);
         continue;
       }
+      const dataType = modelAttributes[col].type.constructor.name;
+
       const matchCondition = this.setMatchCondition(
         keyword,
         dataType,
