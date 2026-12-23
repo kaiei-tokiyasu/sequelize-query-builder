@@ -129,15 +129,20 @@ export class SequelizeQueryBuilder {
     modelAttributes: Record<string, any>,
     matchTypeEnum?: any,
   ) {
-    if (keyword == null || keyword == undefined) return {};
+    if (keyword == null || keyword == undefined || cols.length === 0) return {};
     const conditions: Record<string, any> = {};
     for (const col of cols) {
+      if (col === undefined) continue;
+
       let column = col;
       if (column.includes("."))
         column = col.split(".").pop()?.replace("$", "") || col;
 
       const dataType = modelAttributes[col].type.constructor.name;
-
+      if (dataType === undefined) {
+        throw new Error(`there is no ${col} in ${modelAttributes}`);
+        continue;
+      }
       const matchCondition = this.setMatchCondition(
         keyword,
         dataType,
