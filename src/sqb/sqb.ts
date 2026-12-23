@@ -275,7 +275,7 @@ export class SequelizeQueryBuilder {
     const tableColumns = this.setModelAttributes(modelAttributes);
     const searchColumn =
       queries.searchColumn === undefined || queries.searchColumn.length === 0
-        ? tableColumns.map(([key, _val]) => key)
+        ? tableColumns
         : queries.searchColumn;
     const searchCondition = this.handleSearchConditions(
       queries.keyword,
