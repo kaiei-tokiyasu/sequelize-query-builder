@@ -125,12 +125,19 @@ export class SequelizeQueryBuilder {
   }
   public static handleSearchConditions(
     keyword: any,
-    cols: string[],
+    cols: string[] | undefined,
     modelAttributes: Record<string, any>,
     matchTypeEnum?: any,
   ) {
-    if (keyword == null || keyword == undefined || cols.length === 0) return {};
+    if (
+      keyword == null ||
+      keyword == undefined ||
+      cols === undefined ||
+      (cols !== undefined && cols.length === 0)
+    )
+      return {};
     const conditions: Record<string, any> = {};
+
     for (const col of cols) {
       if (col === undefined) continue;
 
